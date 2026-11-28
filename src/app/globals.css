@@ -147,8 +147,8 @@ img {
   font-size: 22px;
   letter-spacing: -0.04em;
   color: var(--fg-black);
-  border: 2.5px solid var(--fg-black);
-  padding: 4px 10px;
+  border: none;
+  padding: 2px 0;
   flex-shrink: 0;
 }
 
@@ -1266,8 +1266,9 @@ img {
     min-height: 44px;
   }
   .fg-logo {
-    font-size: 13px;
-    padding: 4px 10px;
+    font-size: 16px;
+    padding: 2px 0;
+    border: none;
   }
   .fg-hero-scroll {
     display: none !important;
@@ -1593,8 +1594,8 @@ img {
   font-size: 22px;
   letter-spacing: -0.04em;
   color: var(--fg-black);
-  border: 2.5px solid var(--fg-black);
-  padding: 4px 10px;
+  border: none;
+  padding: 2px 0;
 }
 
 .fg-mobile-icons {
@@ -2833,8 +2834,9 @@ img {
     min-height: 44px;
   }
   .fg-logo {
-    font-size: 13px;
-    padding: 4px 10px;
+    font-size: 16px;
+    padding: 2px 0;
+    border: none;
   }
   .fg-hero-scroll {
     display: none !important;

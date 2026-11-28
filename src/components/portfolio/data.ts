@@ -92,29 +92,29 @@ export const PROJECTS: Project[] = [
   },
   {
     num: "P.02",
-    title: "nyaybook.com",
+    title: "NyayBook",
     badges: [{ label: "Production Web" }, { label: "Live", gold: true }],
     description:
       "Live legal-tech platform built to manage legal cases and client workflows smoothly.",
     points: [
       "Built end-to-end case workflow management and responsive legal-tech interfaces.",
-      "Deployed to production at nyaybook.com.",
+      "Deployed to production as the NyayBook legal platform.",
     ],
-    meta: "Live: https://nyaybook.com",
+    meta: "Live Legal-Tech Platform",
     liveUrl: "https://nyaybook.com",
     chips: ["Next.js", "React", "Tailwind CSS"],
   },
   {
     num: "P.03",
-    title: "mptabhopal.com",
+    title: "MPTA Bhopal",
     badges: [{ label: "Production Web" }, { label: "Live", gold: true }],
     description:
       "Official website for Madhya Pradesh Taekwondo Association (Bhopal) with student and admin dashboards.",
     points: [
       "Built role-based student and administrator dashboards backed by Firebase.",
-      "Shipped and hosted on Render at mptabhopal.com.",
+      "Shipped and hosted on Render for MPTA Bhopal.",
     ],
-    meta: "Live: https://mptabhopal.com",
+    meta: "Official Association Portal",
     liveUrl: "https://mptabhopal.com",
     chips: ["React", "Firebase", "Render"],
   },

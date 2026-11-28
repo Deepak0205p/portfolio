@@ -65,7 +65,7 @@ export function TopBar({ dark = true }: { dark?: boolean }) {
           href="/#home"
           onClick={(e) => scrollToSection(e, "home")}
           className="fg-logo"
-          style={{ color: "#f7f7f7", borderColor: "#f7f7f7" }}
+          style={{ color: "#f7f7f7" }}
         >
           DSP
         </Link>
@@ -469,6 +469,7 @@ export function SkillsSection({ asH1 = false }: { asH1?: boolean }) {
                             width={48}
                             height={48}
                             loading="lazy"
+                            decoding="async"
                           />
                         ) : (
                           chip

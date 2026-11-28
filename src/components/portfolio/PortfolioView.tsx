@@ -1,15 +1,23 @@
 "use client";
 
 import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import DepthScrollSection from "./DepthScrollSection";
 import PortfolioHero from "./PortfolioHero";
-import {
-  AboutSection,
-  ContactSection,
-  ProjectsSection,
-  SkillsSection,
-  TopBar,
-} from "./PortfolioSections";
+import { TopBar } from "./PortfolioSections";
+
+const AboutSection = dynamic(() =>
+  import("./PortfolioSections").then((mod) => mod.AboutSection)
+);
+const SkillsSection = dynamic(() =>
+  import("./PortfolioSections").then((mod) => mod.SkillsSection)
+);
+const ProjectsSection = dynamic(() =>
+  import("./PortfolioSections").then((mod) => mod.ProjectsSection)
+);
+const ContactSection = dynamic(() =>
+  import("./PortfolioSections").then((mod) => mod.ContactSection)
+);
 
 export default function PortfolioView() {
   useEffect(() => {

@@ -67,6 +67,31 @@ export default function PortfolioHero() {
         },
       };
 
+  const socialLinks = (
+    <div className="fg-hero-socials">
+      <a href={`mailto:${EMAIL}`} className="fg-social-box" aria-label="Email Deepak Singh Patel">
+        <Mail size={18} aria-hidden="true" />
+      </a>
+      <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="GitHub profile">
+        <Github size={18} aria-hidden="true" />
+      </a>
+      <a href={AGENCY} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="amberflow.space website">
+        <Globe size={18} aria-hidden="true" />
+      </a>
+      <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="LinkedIn profile">
+        <Linkedin size={18} aria-hidden="true" />
+      </a>
+      <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="Instagram profile">
+        <Instagram size={18} aria-hidden="true" />
+      </a>
+      <a href={X_PROFILE} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="X profile">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+        </svg>
+      </a>
+    </div>
+  );
+
   return (
     <div ref={containerRef} className="fg-hero-stage">
       <motion.section className="fg-hero" id="top" {...motionProps}>
@@ -120,28 +145,7 @@ export default function PortfolioHero() {
               <strong>mptabhopal.com</strong>, self-healing API systems, and
               private AI workbenches that run completely offline on local hardware.
             </p>
-            <div className="fg-hero-socials">
-              <a href={`mailto:${EMAIL}`} className="fg-social-box" aria-label="Email Deepak Singh Patel">
-                <Mail size={18} aria-hidden="true" />
-              </a>
-              <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="GitHub profile">
-                <Github size={18} aria-hidden="true" />
-              </a>
-              <a href={AGENCY} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="amberflow.space website">
-                <Globe size={18} aria-hidden="true" />
-              </a>
-              <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="LinkedIn profile">
-                <Linkedin size={18} aria-hidden="true" />
-              </a>
-              <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="Instagram profile">
-                <Instagram size={18} aria-hidden="true" />
-              </a>
-              <a href={X_PROFILE} target="_blank" rel="noopener noreferrer" className="fg-social-box" aria-label="X profile">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-                </svg>
-              </a>
-            </div>
+            {!mobile && socialLinks}
 
             {!mobile && (
               <motion.a
@@ -201,6 +205,7 @@ export default function PortfolioHero() {
               }}
             />
           </div>
+          {mobile && socialLinks}
         </div>
       </motion.section>
     </div>

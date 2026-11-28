@@ -46,7 +46,7 @@ export default function AnimatedBoxTitle({
     : {
         initial: reduceMotion ? false : ({ pathLength: 0 } as object),
         whileInView: { pathLength: 1 },
-        viewport: { once: true, amount: "some" as const },
+        viewport: { once: false, amount: "some" as const },
         transition: { duration: 0.48, ease: [0.22, 1, 0.36, 1] },
       };
 
@@ -59,7 +59,7 @@ export default function AnimatedBoxTitle({
     : {
         initial: reduceMotion ? false : ({ opacity: 0, y: 4 } as object),
         whileInView: { opacity: 1, y: 0 },
-        viewport: { once: true, amount: "some" as const },
+        viewport: { once: false, amount: "some" as const },
         transition: { duration: 0.32, delay: 0.14, ease: [0.22, 1, 0.36, 1] },
       };
 

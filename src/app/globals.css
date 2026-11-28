@@ -2801,13 +2801,18 @@ img {
   .fg-hero-grid {
     grid-template-columns: 1fr;
     padding: 20px 0 0;
-    gap: 16px;
+    gap: 8px;
   }
   .fg-hero-grid > div:first-child {
-    padding-bottom: 16px !important;
+    padding-bottom: 4px !important;
+  }
+  .fg-hero-socials {
+    justify-content: center;
+    margin-top: 12px;
+    gap: 10px;
   }
   .fg-hero-grid img {
-    max-height: 260px;
+    max-height: 360px;
     width: auto !important;
   }
   .fg-hero-kicker {

@@ -192,7 +192,7 @@ export default function PortfolioHero() {
                 zIndex: 2,
                 display: "block",
                 maxWidth: "100%",
-                maxHeight: mobile ? "240px" : "600px",
+                maxHeight: mobile ? "360px" : "600px",
                 width: "auto",
                 height: "auto",
                 filter: "drop-shadow(0 24px 36px rgba(0, 0, 0, 0.7))",

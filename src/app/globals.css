@@ -1251,11 +1251,16 @@ img {
   }
 
   /* Navbar */
+  .fg-nav,
+  #navbar,
+  .fg-hero-scroll {
+    display: none !important;
+  }
   .fg-nav-links {
     display: none;
   }
   .fg-burger {
-    display: inline-flex;
+    display: none !important;
   }
 
   /* Hero grid: stack vertically */
@@ -2784,11 +2789,16 @@ img {
   .fg-hero-diag {
     display: none;
   }
+  .fg-nav,
+  #navbar,
+  .fg-hero-scroll {
+    display: none !important;
+  }
   .fg-nav-links {
     display: none;
   }
   .fg-burger {
-    display: inline-flex;
+    display: none !important;
   }
   .fg-hero-grid {
     grid-template-columns: 1fr;

@@ -143,26 +143,29 @@ export default function PortfolioHero() {
               </a>
             </div>
 
-            <motion.a
-              href="#about"
-              aria-label="Scroll to next section"
-              animate={reduceMotion ? undefined : { y: [0, 6, 0] }}
-              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                marginTop: "28px",
-                fontSize: "11px",
-                fontWeight: 700,
-                letterSpacing: "0.18em",
-                textTransform: "uppercase",
-                color: "#525252",
-              }}
-            >
-              <span>Scroll</span>
-              <ArrowDown size={14} aria-hidden="true" />
-            </motion.a>
+            {!mobile && (
+              <motion.a
+                href="#about"
+                className="fg-hero-scroll"
+                aria-label="Scroll to next section"
+                animate={reduceMotion ? undefined : { y: [0, 6, 0] }}
+                transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  marginTop: "28px",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  letterSpacing: "0.18em",
+                  textTransform: "uppercase",
+                  color: "#525252",
+                }}
+              >
+                <span>Scroll</span>
+                <ArrowDown size={14} aria-hidden="true" />
+              </motion.a>
+            )}
           </motion.div>
 
           {/* RIGHT: Portrait image */}

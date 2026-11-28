@@ -1,48 +1,73 @@
+import SectionHeading from "@/components/ui-kit/SectionHeading";
+import SpotlightCard from "@/components/ui-kit/SpotlightCard";
+
+const HONORS = [
+  {
+    icon: "01",
+    title: "Smart India Hackathon 2026 — Nominee",
+    body: (
+      <>
+        Selected by SOIT RGPV to represent the college in Team{" "}
+        <strong>&ldquo;Hack Busters&rdquo;</strong> for Problem Statement SIH26117.
+      </>
+    ),
+  },
+  {
+    icon: "02",
+    title: "Hack Club Community",
+    body: (
+      <>
+        Active participant in developer communities building open-source developer
+        tooling and automation.
+      </>
+    ),
+  },
+  {
+    icon: "03",
+    title: "Workflow Automation & Local AI",
+    body: (
+      <>
+        Building self-hosted n8n pipelines and local quantized inference nodes to
+        optimize developer workflows.
+      </>
+    ),
+  },
+];
+
 export default function Beyond() {
   return (
     <section id="beyond">
       <div className="pf-container">
-        <div className="kicker mono reveal">04 &middot; Beyond Code</div>
-        <h2 className="reveal">
-          Honors &amp; <span className="grad">communities.</span>
-        </h2>
+        <SectionHeading
+          kicker="04 \u00b7 Beyond Code"
+          title={
+            <>
+              Honors &amp; <span className="grad">communities.</span>
+            </>
+          }
+        />
         <div className="beyond-grid">
           <div className="honor-list">
-            <div className="glass honor reveal">
-              <div className="honor-icon mono">01</div>
-              <div>
-                <h3>Smart India Hackathon 2026 &mdash; Nominee</h3>
-                <p>
-                  Selected by SOIT RGPV to represent the college in Team{" "}
-                  <strong>&ldquo;Hack Busters&rdquo;</strong> for Problem Statement
-                  SIH26117.
-                </p>
-              </div>
-            </div>
-            <div className="glass honor reveal">
-              <div className="honor-icon mono">02</div>
-              <div>
-                <h3>Hack Club Community</h3>
-                <p>
-                  Active participant in developer communities building open-source
-                  developer tooling and automation.
-                </p>
-              </div>
-            </div>
-            <div className="glass honor reveal">
-              <div className="honor-icon mono">03</div>
-              <div>
-                <h3>Workflow Automation &amp; Local AI</h3>
-                <p>
-                  Building self-hosted n8n pipelines and local quantized inference nodes
-                  to optimize developer workflows.
-                </p>
-              </div>
-            </div>
+            {HONORS.map((h) => (
+              <SpotlightCard
+                className="honor reveal"
+                key={h.icon}
+                color="rgba(217, 70, 239, 0.12)"
+              >
+                <div className="honor-icon mono">{h.icon}</div>
+                <div>
+                  <h3>{h.title}</h3>
+                  <p>{h.body}</p>
+                </div>
+              </SpotlightCard>
+            ))}
           </div>
-          <div className="glass edu reveal">
-            <div className="kicker mono">Education</div>
-            <h3>B.Tech &mdash; Computer Science &amp; Data Science (CSDS)</h3>
+          <SpotlightCard
+            className="edu reveal"
+            color="rgba(52, 211, 153, 0.1)"
+          >
+            <span className="kicker mono">Education</span>
+            <h3>B.Tech — Computer Science &amp; Data Science (CSDS)</h3>
             <p className="edu-inst">
               School of Information Technology (SOIT),
               <br />
@@ -59,7 +84,7 @@ export default function Beyond() {
               <span className="chip">Database Systems</span>
               <span className="chip">Data Science</span>
             </div>
-          </div>
+          </SpotlightCard>
         </div>
       </div>
     </section>

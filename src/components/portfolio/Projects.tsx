@@ -1,16 +1,23 @@
 import { PROJECTS } from "./data";
+import SectionHeading from "@/components/ui-kit/SectionHeading";
+import SpotlightCard from "@/components/ui-kit/SpotlightCard";
 
 export default function Projects() {
   return (
     <section id="projects">
       <div className="pf-container">
-        <div className="kicker mono reveal">03 &middot; Projects</div>
-        <h2 className="reveal">
-          Systems I&rsquo;ve <span className="grad">shipped.</span>
-        </h2>
+        <SectionHeading
+          kicker="03 \u00b7 Projects"
+          title={
+            <>
+              Systems I&rsquo;ve <span className="grad">shipped.</span>
+            </>
+          }
+          sub="Flagship builds spanning sovereign AI infrastructure, autonomous agents, real-time web apps and edge inference."
+        />
         <div className="projects-list">
           {PROJECTS.map((p) => (
-            <article className="project glass reveal" key={p.num}>
+            <SpotlightCard as="article" className="project reveal" key={p.num}>
               <div className="project-num mono">{p.num}</div>
               <div className="project-main">
                 <div className="project-badges">
@@ -39,7 +46,7 @@ export default function Projects() {
                   ))}
                 </div>
               </div>
-            </article>
+            </SpotlightCard>
           ))}
         </div>
       </div>

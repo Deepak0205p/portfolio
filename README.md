@@ -1,115 +1,112 @@
-# Deepak Singh Patel — Portfolio
+# Deepak Singh Patel — Developer Portfolio
 
-A modern **2D** portfolio built with **Next.js 16 + React 19 + TypeScript** using a
-trendy UI-kit design language — aurora gradient background, bento grids,
-spotlight hover cards, glassmorphism and film-grain texture. No WebGL, no Vite —
-pure Next.js App Router.
+[![Next.js](https://img.shields.io/badge/Next.js-16-black?logo=next.js)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19-149eca?logo=react)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?logo=typescript)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4-06b6d4?logo=tailwindcss)](https://tailwindcss.com/)
 
-**Live demo (after enabling GitHub Pages / Vercel):** see Deploy section below.
+A modern, responsive developer portfolio built with **Next.js 16 (App Router)**, **React 19**, **TypeScript**, and **Tailwind CSS 4**. Designed with an editorial dark aesthetic featuring aurora gradient backgrounds, bento-grid layouts, spotlight hover cards, glassmorphism navigation, and smooth motion choreography.
 
-## Features
+---
 
-- Aurora background — animated gradient blobs + grid mesh + noise overlay (pure CSS)
-- Spotlight cards — mouse-follow radial glow on every card (Magic-UI style)
-- Bento-grid layouts for skills & honors
-- Terminal-style boot preloader (`initializing sovereign.workbench ...`) and
-  `whoami` terminal card in About
-- Typing role rotator — Full Stack Developer / AI & Multi-Agent Engineer / Backend Systems Architect
-- Custom cursor (fine pointers only), pill glassmorphism navbar, tech marquee strip
-- Scroll-reveal animations via IntersectionObserver
-- Fully responsive with mobile burger nav; respects `prefers-reduced-motion`
+## Highlights
 
-## Sections
+- **Multi-Page & Sectioned Architecture** — Dedicated routes for `/`, `/about`, `/skills`, `/projects`, and `/contact`, plus custom `loading`, `error`, and `not-found` states.
+- **Interactive UI Kit** — Mouse-tracking `SpotlightCard` components, CSS `AuroraBackground` with subtle grid mesh & film-grain texture, and `DepthScrollSection` / `ScrollReveal` animations.
+- **Terminal & Motion Polish** — Terminal-style boot preloader, `whoami` dossier card, typing role rotator, tech marquee strip, and custom cursor for fine pointers.
+- **Accessibility & Responsiveness** — Mobile-first responsive layout with accessible navigation drawer and `prefers-reduced-motion` support.
 
-Hero (SIH 2026 badge + stat cards) · About · Skills (5 categories, bento) ·
-Projects (4 flagship builds incl. the SIH 2026 nominee *Sovereign On-Premise AI
-Workbench*) · Honors & Education (bento) · Contact
+---
 
 ## Tech Stack
 
-| Layer     | Tech                                          |
-| --------- | --------------------------------------------- |
-| Framework | Next.js 16 (App Router), React 19, TypeScript |
-| Styling   | Tailwind CSS 4 + custom design system (`--pf-*` tokens) |
-| UI Kit    | SpotlightCard · AuroraBackground · SectionHeading |
-| Icons     | lucide-react                                  |
-| Fonts     | Space Grotesk, Inter, JetBrains Mono          |
+| Layer | Technology |
+| :--- | :--- |
+| **Framework** | Next.js 16 (App Router), React 19, TypeScript 5 |
+| **Styling** | Tailwind CSS 4, Custom CSS Design Tokens (`--pf-*`) |
+| **Motion & UI** | Framer Motion, Lucide React, Custom UI Kit |
+| **Typography** | Space Grotesk, Inter, JetBrains Mono |
+
+---
 
 ## Getting Started
 
-```bash
-npm install       # or: bun install / pnpm install
-npm run dev       # start dev server on http://localhost:3000
-```
+### Prerequisites
+
+- **Node.js** 18.18+ (or 20+ recommended)
+- **npm**, **pnpm**, or **bun**
+
+### Installation & Local Development
 
 ```bash
-npm run build     # production build
-npm run start     # start production server
-npm run lint      # eslint
+# Install dependencies
+npm install
+
+# Start the development server
+npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Available Scripts
+
+```bash
+npm run dev      # Start development server
+npm run build    # Create production build
+npm run start    # Start production server
+npm run lint     # Run ESLint checks
+```
+
+---
 
 ## Project Structure
 
-```
+```text
 portfolio/
-├── package.json
+├── public/                     # Static assets (portraits, project previews, robots.txt)
+├── src/
+│   ├── app/                    # Next.js App Router pages & global styles
+│   │   ├── about/page.tsx      # About & dossier page
+│   │   ├── contact/page.tsx    # Contact page
+│   │   ├── projects/page.tsx   # Projects showcase page
+│   │   ├── skills/page.tsx     # Skills & capabilities page
+│   │   ├── layout.tsx          # Root layout, metadata & fonts
+│   │   ├── page.tsx            # Home page
+│   │   └── globals.css         # Tailwind CSS & custom design tokens
+│   └── components/
+│       ├── ui-kit/             # Reusable UI primitives (AuroraBackground, SpotlightCard, SectionHeading)
+│       └── portfolio/          # Portfolio sections, data, navigation & motion components
 ├── next.config.ts
 ├── tsconfig.json
-├── postcss.config.mjs
-├── eslint.config.mjs
-├── public/
-│   └── robots.txt
-└── src/
-    ├── app/
-    │   ├── layout.tsx            # metadata + fonts
-    │   ├── page.tsx              # single-page composition
-    │   ├── icon.svg              # favicon
-    │   └── globals.css           # tailwind + custom design system
-    └── components/
-        ├── ui-kit/
-        │   ├── SpotlightCard.tsx    # mouse-follow glow card (client)
-        │   ├── AuroraBackground.tsx # CSS aurora bg (blobs + grid + noise)
-        │   └── SectionHeading.tsx   # kicker + gradient title
-        └── portfolio/
-            ├── data.ts           # all content (skills, projects, boot lines)
-            ├── Preloader.tsx     # terminal boot sequence
-            ├── Cursor.tsx        # custom cursor
-            ├── Navbar.tsx        # sticky pill nav + mobile burger
-            ├── TypingRole.tsx    # hero typing rotator
-            ├── ScrollReveal.tsx  # IntersectionObserver reveal
-            ├── Hero.tsx          # hero + stat cards
-            ├── Marquee.tsx       # tech marquee
-            ├── About.tsx         # about + terminal card
-            ├── Skills.tsx        # skill categories (bento)
-            ├── Projects.tsx      # flagship projects
-            ├── Beyond.tsx        # honors + education (bento)
-            ├── Contact.tsx       # contact cards
-            └── Footer.tsx
+└── package.json
 ```
 
-## Deploy
+---
 
-### Vercel (recommended)
+## Deployment
 
-1. Push this repo to GitHub
-2. Import it at [vercel.com/new](https://vercel.com/new)
-3. Framework auto-detects Next.js → Deploy
+### Vercel (Recommended)
 
-### GitHub Pages (static export)
+1. Push your repository to GitHub.
+2. Import the project at [vercel.com/new](https://vercel.com/new).
+3. Vercel automatically detects Next.js and deploys.
 
-Uncomment `output: "export"` in `next.config.ts`, then:
+### Static Export (GitHub Pages)
+
+Enable `output: "export"` in `next.config.ts`, then run:
 
 ```bash
-npm run build     # outputs static site to `out/`
+npm run build
 ```
 
-Serve `out/` via the **Settings → Pages** flow (GitHub Actions or `gh-pages` branch).
+Deploy the generated `out/` directory to GitHub Pages or any static hosting provider.
+
+---
 
 ## Contact
 
-- **Email:** deepakspatel.dev@gmail.com
-- **Phone:** +91 9183397822
-- **Location:** Bhopal / Jabalpur, MP, India
+- **Email:** [deepakspatel.dev@gmail.com](mailto:deepakspatel.dev@gmail.com)
 - **GitHub:** [@Deepak0205p](https://github.com/Deepak0205p)
+- **Location:** Bhopal / Jabalpur, MP, India
 
-Open to internships & hackathons.
+> Open to internships, full-stack/AI engineering roles, and hackathons.

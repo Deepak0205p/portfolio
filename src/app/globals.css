@@ -1251,8 +1251,6 @@ img {
   }
 
   /* Navbar */
-  .fg-nav,
-  #navbar,
   .fg-section-nav,
   .fg-hero-scroll {
     display: none !important;
@@ -1261,7 +1259,7 @@ img {
     display: none;
   }
   .fg-burger {
-    display: none !important;
+    display: inline-flex;
   }
 
   /* Hero grid: stack vertically */
@@ -2790,8 +2788,6 @@ img {
   .fg-hero-diag {
     display: none;
   }
-  .fg-nav,
-  #navbar,
   .fg-section-nav,
   .fg-hero-scroll {
     display: none !important;
@@ -2800,7 +2796,7 @@ img {
     display: none;
   }
   .fg-burger {
-    display: none !important;
+    display: inline-flex;
   }
   .fg-hero-grid {
     grid-template-columns: 1fr;

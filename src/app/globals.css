@@ -1253,6 +1253,7 @@ img {
   /* Navbar */
   .fg-nav,
   #navbar,
+  .fg-section-nav,
   .fg-hero-scroll {
     display: none !important;
   }
@@ -2791,6 +2792,7 @@ img {
   }
   .fg-nav,
   #navbar,
+  .fg-section-nav,
   .fg-hero-scroll {
     display: none !important;
   }

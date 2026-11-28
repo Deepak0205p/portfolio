@@ -1271,7 +1271,7 @@ img {
   .fg-section-nav {
     justify-content: center;
   }
-  .fg-section-nav-link:not(.is-active) {
+  .fg-section-nav-link:not(.is-active):not(.is-active-animated) {
     display: none !important;
   }
   .fg-mobile-icons {
@@ -2850,7 +2850,7 @@ img {
   .fg-section-nav {
     justify-content: center;
   }
-  .fg-section-nav-link:not(.is-active) {
+  .fg-section-nav-link:not(.is-active):not(.is-active-animated) {
     display: none !important;
   }
   .fg-mobile-icons {

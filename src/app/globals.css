@@ -973,7 +973,7 @@ section {
 }
 
 .project-points li::before {
-  content: "\u25b9";
+  content: "\25b9";
   position: absolute;
   left: 0;
   color: var(--pf-cyan);

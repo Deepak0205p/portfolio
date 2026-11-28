@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Mail, Github, Globe, ArrowDown, Linkedin, Instagram } from "lucide-react";
 import { AGENCY, EMAIL, GITHUB } from "./PortfolioSections";
@@ -9,16 +9,17 @@ const LINKEDIN = "https://www.linkedin.com/in/deepak-singh-patel-843451410";
 const INSTAGRAM = "https://www.instagram.com/deepak.devzzz";
 const X_PROFILE = "https://x.com/deepak_s_patel";
 
-/** Returns true if window width is ≤ 767 (mobile). Safe to call in browser-only code. */
-function isMobile() {
-  if (typeof window === "undefined") return false;
-  return window.innerWidth <= 767;
-}
-
 export default function PortfolioHero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
-  const mobile = isMobile();
+  const [mobile, setMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setMobile(window.innerWidth <= 767);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -53,7 +54,7 @@ export default function PortfolioHero() {
   const diagY = useTransform(scrollYProgress, [0, 1], [0, -35]);
 
   const motionProps = reduceMotion || mobile
-    ? { style: { paddingTop: "72px" } }
+    ? { style: { paddingTop: mobile ? "52px" : "72px" } }
     : {
         style: {
           paddingTop: "72px",

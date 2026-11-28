@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 
 interface DepthScrollSectionProps {
@@ -25,8 +25,15 @@ export default function DepthScrollSection({
   const reduceMotion = useReducedMotion();
   const isInView = useInView(containerRef, { once: false, amount: 0.04 });
 
-  // Detect mobile on first render (safe — component is "use client")
-  const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth <= 767);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
   const disableAnimation = reduceMotion || isMobile;
 
   return (

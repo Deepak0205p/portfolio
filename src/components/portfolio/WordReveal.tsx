@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 
 export interface TextSegment {
@@ -26,12 +27,20 @@ export default function WordReveal({
   delay = 0,
 }: WordRevealProps) {
   const reduceMotion = useReducedMotion();
+  const [mobile, setMobile] = useState(false);
 
-  if (reduceMotion) {
+  useEffect(() => {
+    const check = () => setMobile(window.innerWidth <= 767);
+    check();
+    window.addEventListener("resize", check);
+    return () => window.removeEventListener("resize", check);
+  }, []);
+
+  if (reduceMotion || mobile) {
     return (
       <p className={className} style={style}>
-        {segments.map((seg, i) =>
-          seg.highlight ? (
+        {segments.map((seg, i) => {
+          const inner = seg.highlight ? (
             <strong
               key={i}
               style={{
@@ -43,8 +52,24 @@ export default function WordReveal({
             </strong>
           ) : (
             <span key={i}>{seg.text}</span>
-          )
-        )}
+          );
+
+          if (seg.href) {
+            return (
+              <a
+                key={i}
+                href={seg.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: "#0a0a0a", fontWeight: 700 }}
+              >
+                {seg.text}
+              </a>
+            );
+          }
+
+          return inner;
+        })}
       </p>
     );
   }

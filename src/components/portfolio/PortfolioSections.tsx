@@ -195,6 +195,7 @@ export function AboutSection({ asH1 = false }: { asH1?: boolean }) {
         <AnimatedBoxTitle asH1={asH1}>About Me</AnimatedBoxTitle>
 
         <div
+          className="fg-about-copy"
           style={{
             maxWidth: "860px",
             margin: "24px auto 36px",

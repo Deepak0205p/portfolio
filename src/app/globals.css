@@ -49,6 +49,10 @@ img {
   height: auto;
 }
 
+.fg-mobile-only-topbar {
+  display: none;
+}
+
 /* ========== CONTAINER ========== */
 .fg-container {
   width: min(1100px, 92%);
@@ -2319,12 +2323,6 @@ img {
   padding: 32px 28px;
 }
 
-@media (max-width: 900px) {
-  .fg-pie-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
 .fg-proj-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2800,12 +2798,6 @@ img {
   padding: 32px 28px;
 }
 
-@media (max-width: 900px) {
-  .fg-pie-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
 .fg-proj-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2814,9 +2806,9 @@ img {
 @media (max-width: 767px) {
   .fg-hero-stage,
   .fg-depth-stage {
-    height: auto;
-    min-height: auto;
-    margin-bottom: 5vh;
+    height: auto !important;
+    min-height: auto !important;
+    margin-bottom: 0 !important;
   }
   .fg-hero,
   .fg-depth-card {
@@ -2963,12 +2955,6 @@ img {
   padding: 32px 28px;
 }
 
-@media (max-width: 900px) {
-  .fg-pie-layout {
-    grid-template-columns: 1fr;
-  }
-}
-
 .fg-proj-grid {
     grid-template-columns: 1fr;
     gap: 12px;
@@ -2996,26 +2982,89 @@ img {
   .fg-boxed-title {
     font-family: var(--font-body), "Poppins", sans-serif !important;
   }
+  .fg-mobile-only-topbar {
+    display: block;
+  }
+  html,
+  body,
+  .fg-deck,
+  .fg-depth-stage,
+  .fg-depth-card,
+  .fg-section,
+  .fg-subpage-mobile,
+  #about,
+  #skills,
+  #portfolio,
+  #contact {
+    background: var(--fg-light) !important;
+  }
+  .fg-subpage-mobile {
+    min-height: 100svh;
+    padding-top: 48px !important;
+  }
+  .fg-hero-stage,
+  .fg-depth-stage {
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+  }
   .fg-section {
-    padding: 12px 0 16px !important;
+    padding: 10px 0 14px !important;
   }
   .fg-title-row {
-    margin-bottom: 10px !important;
+    margin-bottom: 8px !important;
   }
   .fg-hero {
+    min-height: auto !important;
     padding-bottom: 10px !important;
   }
   .fg-hero-grid {
-    padding: 10px 0 0 !important;
+    padding: 8px 0 0 !important;
     gap: 6px !important;
   }
+  .fg-hero-socials {
+    margin-top: 8px !important;
+  }
+  .fg-about-copy {
+    margin: 8px auto 12px !important;
+    gap: 8px !important;
+  }
+  .fg-intro-copy {
+    margin-top: 8px !important;
+    font-size: 14px !important;
+    line-height: 1.65 !important;
+  }
+  .fg-skills-group {
+    margin-top: 12px !important;
+  }
+  .fg-skills-label {
+    margin-bottom: 4px !important;
+  }
   .fg-marquee-wrap {
-    padding: 8px 0 !important;
-    margin: 8px 0 !important;
+    padding: 4px 0 !important;
+    margin: 2px 0 !important;
+  }
+  .fg-zigzag-road {
+    gap: 10px !important;
+  }
+  .fg-zigzag-row.is-left .fg-zigzag-card,
+  .fg-zigzag-row.is-right .fg-zigzag-card {
+    padding: 12px 14px !important;
+  }
+  .fg-proj-grid {
+    padding: 8px 0 12px !important;
+    gap: 10px !important;
   }
   .fg-card,
   .fg-proj-card,
   .fg-contact-panel {
     padding: 14px !important;
+  }
+  .fg-contact-card {
+    margin-top: 12px !important;
+    padding: 14px !important;
+  }
+  .fg-contact-meta {
+    margin-top: 12px !important;
+    gap: 8px !important;
   }
 }

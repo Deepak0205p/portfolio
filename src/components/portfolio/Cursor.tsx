@@ -22,12 +22,12 @@ export default function Cursor() {
       my = e.clientY;
     };
     const onOver = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest("a, button, .chip, .glass")) {
+      if ((e.target as HTMLElement).closest("a, button, .chip, .spotlight")) {
         ring?.classList.add("on");
       }
     };
     const onOut = (e: MouseEvent) => {
-      if ((e.target as HTMLElement).closest("a, button, .chip, .glass")) {
+      if ((e.target as HTMLElement).closest("a, button, .chip, .spotlight")) {
         ring?.classList.remove("on");
       }
     };

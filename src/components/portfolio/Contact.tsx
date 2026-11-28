@@ -2,11 +2,16 @@ import { Github, Mail, MapPin, Phone } from "lucide-react";
 import SectionHeading from "@/components/ui-kit/SectionHeading";
 import SpotlightCard from "@/components/ui-kit/SpotlightCard";
 
-export default function Contact() {
+export default function Contact({
+  headingAs = "h2",
+}: {
+  headingAs?: "h1" | "h2";
+}) {
   return (
     <section id="contact">
       <div className="pf-container contact-inner">
         <SectionHeading
+          as={headingAs}
           kicker="05 · Contact"
           title={
             <>
@@ -41,7 +46,7 @@ export default function Contact() {
             <span className="mono cc-label">
               <MapPin size={14} /> Location
             </span>
-            <span>Bhopal / Jabalpur, MP, India</span>
+            <span>Bhopal, MP, India</span>
           </SpotlightCard>
           <SpotlightCard
             as="a"

@@ -4,41 +4,45 @@ import SpotlightCard from "@/components/ui-kit/SpotlightCard";
 const HONORS = [
   {
     icon: "01",
-    title: "Smart India Hackathon 2026 — Nominee",
+    title: "Smart India Hackathon (SIH) 2026",
     body: (
       <>
-        Selected by SOIT RGPV to represent the college in Team{" "}
-        <strong>&ldquo;Hack Busters&rdquo;</strong> for Problem Statement SIH26117.
+        Built and demonstrated the Sovereign AI Workbench prototype for{" "}
+        <strong>Problem Statement PS 26117</strong>.
       </>
     ),
   },
   {
     icon: "02",
-    title: "Hack Club Community",
+    title: "Version Beta 9.0 Hackathon (MANIT Bhopal)",
     body: (
       <>
-        Active participant in developer communities building open-source developer
-        tooling and automation.
+        Competed in a 36-hour collegiate build sprint in October 2026.
       </>
     ),
   },
   {
     icon: "03",
-    title: "Workflow Automation & Local AI",
+    title: "Founder @ amberflow.space",
     body: (
       <>
-        Building self-hosted n8n pipelines and local quantized inference nodes to
-        optimize developer workflows.
+        Leading full-stack web development, SEO, video editing, and AI
+        automation delivery.
       </>
     ),
   },
 ];
 
-export default function Beyond() {
+export default function Beyond({
+  headingAs = "h2",
+}: {
+  headingAs?: "h1" | "h2";
+}) {
   return (
     <section id="beyond">
       <div className="pf-container">
         <SectionHeading
+          as={headingAs}
           kicker="04 · Beyond Code"
           title={
             <>
@@ -66,8 +70,7 @@ export default function Beyond() {
             className="edu reveal"
             color="rgba(52, 211, 153, 0.1)"
           >
-            <span className="kicker mono">Education</span>
-            <h3>B.Tech — Computer Science &amp; Data Science (CSDS)</h3>
+            <h3>B.Tech, Computer Science &amp; Data Science (CSDS)</h3>
             <p className="edu-inst">
               School of Information Technology (SOIT),
               <br />

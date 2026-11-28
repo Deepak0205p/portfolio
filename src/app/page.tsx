@@ -1,35 +1,5 @@
-import AuroraBackground from "@/components/ui-kit/AuroraBackground";
-import Preloader from "@/components/portfolio/Preloader";
-import Cursor from "@/components/portfolio/Cursor";
-import Navbar from "@/components/portfolio/Navbar";
-import Hero from "@/components/portfolio/Hero";
-import Marquee from "@/components/portfolio/Marquee";
-import About from "@/components/portfolio/About";
-import Skills from "@/components/portfolio/Skills";
-import Projects from "@/components/portfolio/Projects";
-import Beyond from "@/components/portfolio/Beyond";
-import Contact from "@/components/portfolio/Contact";
-import Footer from "@/components/portfolio/Footer";
-import ScrollReveal from "@/components/portfolio/ScrollReveal";
+import FigmaPortfolio from "@/components/portfolio/FigmaPortfolio";
 
 export default function Home() {
-  return (
-    <div className="page-shell">
-      <AuroraBackground />
-      <Preloader />
-      <Cursor />
-      <Navbar />
-      <main>
-        <Hero />
-        <Marquee />
-        <About />
-        <Skills />
-        <Projects />
-        <Beyond />
-        <Contact />
-      </main>
-      <Footer />
-      <ScrollReveal />
-    </div>
-  );
+  return <FigmaPortfolio />;
 }

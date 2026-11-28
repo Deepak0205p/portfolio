@@ -1,0 +1,116 @@
+{
+  "$schema": "https://ui.shadcn.com/schema.json",
+  "meta": {
+    "appName": "Deepak Singh Patel Portfolio",
+    "baseUrl": "http://localhost:3000",
+    "auditedAt": "2026-11-28T06:44:02.496Z",
+    "theme": "light"
+  },
+  "colors": {
+    "background": {
+      "primary": "#f8fafc",
+      "secondary": "#f1f5f9",
+      "cssVar": "--pf-bg / --pf-bg-2"
+    },
+    "surface": {
+      "card": "rgba(255, 255, 255, 0.78)",
+      "cardHover": "rgba(255, 255, 255, 0.96)",
+      "ghost": "rgba(15, 23, 42, 0.04)",
+      "cssVar": "--pf-card / --pf-card-hover"
+    },
+    "text": {
+      "primary": "#0f172a",
+      "muted": "#475569",
+      "onAccent": "#ffffff",
+      "cssVar": "--pf-text / --pf-muted"
+    },
+    "brand": {
+      "primary": "#7c3aed",
+      "secondary": "#c026d3",
+      "accent": "#0891b2",
+      "highlight": "#d97706",
+      "gradient": "linear-gradient(100deg, #7c3aed 0%, #c026d3 48%, #0891b2 100%)",
+      "cssVar": "--pf-violet / --pf-fuchsia / --pf-cyan / --pf-gold / --pf-grad"
+    },
+    "border": {
+      "subtle": "rgba(15, 23, 42, 0.09)",
+      "control": "rgba(15, 23, 42, 0.12)",
+      "ghost": "rgba(15, 23, 42, 0.16)",
+      "cssVar": "--pf-line"
+    }
+  },
+  "typography": {
+    "families": {
+      "heading": "\"Space Grotesk\", \"Space Grotesk Fallback\", Inter, sans-serif",
+      "body": "Inter, \"Inter Fallback\", ui-sans-serif, system-ui, sans-serif",
+      "mono": "\"JetBrains Mono\", ui-monospace, monospace"
+    },
+    "scale": {
+      "h1": {
+        "fontSize": "92px",
+        "lineHeight": "103.04px",
+        "letterSpacing": "-1.84px",
+        "fontWeight": "700"
+      },
+      "h2": {
+        "fontSize": "46px",
+        "lineHeight": "51.52px",
+        "letterSpacing": "-0.92px",
+        "fontWeight": "400"
+      },
+      "h3": {
+        "fontSize": "26px",
+        "lineHeight": "29.12px",
+        "letterSpacing": "-0.52px",
+        "fontWeight": "400"
+      },
+      "lead": {
+        "fontSize": "18px",
+        "lineHeight": "29.7px",
+        "letterSpacing": "normal",
+        "fontWeight": "400"
+      },
+      "body": {
+        "fontSize": "16px",
+        "lineHeight": "26.4px",
+        "letterSpacing": "normal",
+        "fontWeight": "400"
+      },
+      "button": {
+        "fontSize": "14.5px",
+        "lineHeight": "23.925px",
+        "letterSpacing": "normal",
+        "fontWeight": "600"
+      },
+      "chip": {
+        "fontSize": "12.5px",
+        "lineHeight": "20.625px",
+        "letterSpacing": "normal",
+        "fontWeight": "400"
+      }
+    }
+  },
+  "spacing": {
+    "containerWidth": "min(1120px, 92%)",
+    "buttonPadding": "13px 26px",
+    "buttonGap": "9px",
+    "statCardPadding": "20px 16px",
+    "skillCardPadding": "26px 24px",
+    "chipPadding": "5px 13px",
+    "footerPadding": "26px 0px 34px"
+  },
+  "shapes": {
+    "radii": {
+      "card": "20px",
+      "pill": "999px",
+      "cssVar": "--pf-radius"
+    },
+    "borders": {
+      "default": "1px solid rgba(15, 23, 42, 0.09)"
+    },
+    "shadows": {
+      "card": "none",
+      "primaryCta": "0px 14px 40px -12px rgba(139, 92, 246, 0.65)"
+    }
+  }
+}

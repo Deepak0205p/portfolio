@@ -1,14 +1,14 @@
 export const ROLES = [
-  "Full Stack Developer",
-  "AI & Multi-Agent Engineer",
-  "Backend Systems Architect",
+  "Full-Stack Developer",
+  "AI Systems Engineer",
+  "Founder @ amberflow.space",
 ];
 
 export const BOOT_LINES: { text: string; dim: boolean }[] = [
-  { text: "> initializing sovereign.workbench ...", dim: false },
-  { text: "> loading agents: [triage] [planner] [coder] [reviewer] ... 6/6 online", dim: false },
-  { text: "> mounting local llm runtime ... gguf ok", dim: false },
-  { text: "> rag pipelines ....... connected", dim: false },
+  { text: "> initializing amberflow.space ...", dim: false },
+  { text: "> loading production apps: nyaybook.com · mptabhopal.com", dim: false },
+  { text: "> mounting local llm runtime ... qwen2-vl + paddleocr ok", dim: false },
+  { text: "> api-healer proxy ....... 4.5sigma active", dim: false },
   { text: "> hello, visitor. explore my work.", dim: true },
 ];
 
@@ -21,66 +21,46 @@ export interface SkillCategory {
 export const SKILLS: SkillCategory[] = [
   {
     index: "01",
-    title: "Frontend Engineering",
+    title: "Frontend",
     chips: [
       "Next.js",
-      "React.js",
+      "React",
       "TypeScript",
-      "JavaScript (ES6+)",
+      "JavaScript",
       "Tailwind CSS",
-      "Responsive Design",
-      "Glassmorphism & Dark UI",
+      "HTML5",
+      "CSS3",
     ],
   },
   {
     index: "02",
-    title: "Backend & APIs",
-    chips: [
-      "Python",
-      "FastAPI",
-      "Node.js",
-      "Express.js",
-      "RESTful APIs",
-      "Firebase",
-      "Server-Side Auth",
-    ],
+    title: "Backend",
+    chips: ["Python", "FastAPI", "Java", "C", "Cloudflare Workers"],
   },
   {
     index: "03",
-    title: "AI & Multi-Agent",
-    chips: [
-      "CrewAI (Multi-Agent)",
-      "RAG Pipelines",
-      "Google Gemini SDK",
-      "llama.cpp / llama-server",
-      "GGUF Quantization",
-      "PyTorch",
-      "Baidu Unlimited-OCR",
-    ],
+    title: "Database",
+    chips: ["MySQL", "MongoDB", "SQLite", "Firebase"],
   },
   {
     index: "04",
-    title: "DevOps, Linux & Sandboxing",
-    chips: [
-      "Docker",
-      "Linux / WSL 2",
-      "Termux CLI",
-      "Git & GitHub",
-      "Render",
-      "n8n Automation",
-      "Cloudinary CDN",
-    ],
+    title: "Cloud & Deploy",
+    chips: ["Cloudflare", "Vercel", "Render"],
   },
   {
     index: "05",
-    title: "Engineering Practices",
-    chips: [
-      "Problem Solving",
-      "System Architecture",
-      "Rapid Prototyping",
-      "Team Collaboration",
-      "Technical Documentation",
-    ],
+    title: "AI & LLMs",
+    chips: ["OpenAI", "Gemini", "Groq", "Ollama"],
+  },
+  {
+    index: "06",
+    title: "Creative & 3D",
+    chips: ["Blender", "Filmora", "Audacity", "Figma"],
+  },
+  {
+    index: "07",
+    title: "Hardware",
+    chips: ["Arduino", "ESP32", "Raspberry Pi"],
   },
 ];
 
@@ -91,58 +71,90 @@ export interface Project {
   description: string;
   points: string[];
   meta?: string;
+  liveUrl?: string;
+  githubUrl?: string;
   chips: string[];
 }
 
 export const PROJECTS: Project[] = [
   {
     num: "P.01",
-    title: "Sovereign On-Premise AI Workbench",
-    badges: [{ label: "SIH 2026 Nominee", gold: true }, { label: "Enterprise AI" }],
+    title: "API-Healer",
+    badges: [{ label: "AI & Systems", gold: true }],
     description:
-      "Designed and evaluated an air-gapped, sovereign AI workbench architecture for enterprises bound by strict data-sovereignty rules — no external telemetry, no cloud dependency, full local control.",
+      "Automatically detects broken or slow APIs and creates a GitHub pull request with an AI-generated fix.",
+    githubUrl: "https://github.com/Deepak0205p/API-HEALER",
     points: [
-      "Configured secure Docker sandbox containers for isolated code execution and local model inference.",
-      "Built custom RAG pipelines that parse sensitive enterprise documentation with zero outbound traffic.",
+      "Detects runtime latency and payload anomalies using Welford 4.5σ statistical verification.",
+      "Generates root-cause patches with Google Gemini and opens automated GitHub pull requests.",
     ],
-    meta: "Team Hack Busters · Problem Statement SIH26117 (MRPL)",
-    chips: ["Python", "Docker", "Local LLMs", "RAG"],
+    chips: ["Next.js", "TypeScript", "Google Gemini", "GitHub API"],
   },
   {
     num: "P.02",
-    title: "Multi-Agent Autonomous Coding Assistant",
-    badges: [{ label: "Autonomous Orchestration" }, { label: "Developer CLI" }],
+    title: "nyaybook.com",
+    badges: [{ label: "Production Web" }, { label: "Live", gold: true }],
     description:
-      "A collaborative multi-agent pipeline built with CrewAI, where six parallel agents specialize in triage, planning, coding and QA — shipping code end-to-end with minimal human intervention.",
+      "Live legal-tech platform built to manage legal cases and client workflows smoothly.",
     points: [
-      "Developed automated file-saving tools and self-healing syntax validation routines.",
-      "Used high-speed Groq API endpoints for low-latency, multi-step reasoning and continuous code generation.",
+      "Built end-to-end case workflow management and responsive legal-tech interfaces.",
+      "Deployed to production at nyaybook.com.",
     ],
-    chips: ["CrewAI", "Groq API", "Python", "CLI Tools"],
+    meta: "Live: https://nyaybook.com",
+    liveUrl: "https://nyaybook.com",
+    chips: ["Next.js", "React", "Tailwind CSS"],
   },
   {
     num: "P.03",
-    title: "Monogamy Online — Real-Time Chat Platform",
-    badges: [{ label: "Full Stack Web App" }, { label: "Real-Time" }],
+    title: "mptabhopal.com",
+    badges: [{ label: "Production Web" }, { label: "Live", gold: true }],
     description:
-      "Engineered a responsive real-time web application with authenticated chat rooms and live messaging streams, from authentication to CDN-backed media delivery.",
+      "Official website for Madhya Pradesh Taekwondo Association (Bhopal) with student and admin dashboards.",
     points: [
-      "Integrated Firebase Authentication and Firestore for reactive state management and instant message updates.",
-      "Added Cloudinary CDN for automated image delivery and optimization; deployed on Render.",
+      "Built role-based student and administrator dashboards backed by Firebase.",
+      "Shipped and hosted on Render at mptabhopal.com.",
     ],
-    chips: ["Next.js", "Firebase", "Tailwind CSS", "Cloudinary", "Render"],
+    meta: "Live: https://mptabhopal.com",
+    liveUrl: "https://mptabhopal.com",
+    chips: ["React", "Firebase", "Render"],
   },
   {
     num: "P.04",
-    title: "Edge OCR & Offline Model Server",
-    badges: [{ label: "On-Device AI" }, { label: "Mobile Linux" }],
+    title: "Sovereign On-Premise Agentic AI Workbench",
+    badges: [{ label: "AI & Systems" }, { label: "SIH 2026 Prototype", gold: true }],
     description:
-      "An on-device AI engine for fully offline document parsing on mobile and edge developer setups — a complete local LLM stack running inside a phone.",
+      "Offline AI workbench for SIH 2026 that reads documents and runs AI tasks locally without internet.",
     points: [
-      "Compiled llama.cpp server binaries inside Termux on Android with optimized hardware-acceleration flags.",
-      "Deployed quantized models (Gemma, Qwen, DeepSeek) and Baidu Unlimited-OCR behind lightweight local REST endpoints.",
+      "Runs Qwen2-VL vision-language models and PaddleOCR completely offline.",
+      "Executes agentic workflows in an isolated sandbox with real-time psutil network telemetry.",
     ],
-    chips: ["llama.cpp", "Termux", "C++", "Baidu OCR"],
+    meta: "Problem Statement PS 26117",
+    chips: ["Python", "FastAPI", "Qwen2-VL", "PaddleOCR"],
+  },
+  {
+    num: "P.05",
+    title: "Money Matters",
+    badges: [{ label: "Production Web" }],
+    description:
+      "Finance learning app for Indian students with goal tracking, short reels, and AI money tips.",
+    githubUrl: "https://github.com/Deepak0205p/moneymatters-webapp",
+    points: [
+      "Implemented Google OAuth authentication, goal roadmaps, and interactive reels.",
+      "Integrated Gemini API for personalized financial insights.",
+    ],
+    chips: ["Next.js", "Google OAuth", "Gemini API"],
+  },
+  {
+    num: "P.06",
+    title: "Arduino Automated Assignment Writer & Smart Dustbin",
+    badges: [{ label: "Hardware" }],
+    description:
+      "Arduino hardware projects: an automated assignment-writing robot and a sensor-based smart dustbin.",
+    points: [
+      "Built servo-driven kinematic actuation using Arduino Uno and MG90S micro-servos.",
+      "Integrated rain and proximity sensors for automated physical triggers.",
+    ],
+    chips: ["C++", "Arduino", "MG90S Servos"],
   },
 ];
 
@@ -152,13 +164,11 @@ export const MARQUEE_ITEMS = [
   "TYPESCRIPT",
   "PYTHON",
   "FASTAPI",
-  "CREWAI",
-  "RAG PIPELINES",
-  "DOCKER",
-  "LLAMA.CPP",
-  "PYTORCH",
+  "GEMINI API",
+  "LOCAL LLMS",
   "FIREBASE",
-  "N8N",
-  "GGUF QUANTIZATION",
-  "EDGE AI",
+  "CLOUDFLARE WORKERS",
+  "BLENDER",
+  "ARDUINO",
+  "TAILWIND CSS",
 ];

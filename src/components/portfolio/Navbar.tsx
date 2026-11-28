@@ -1,14 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Github } from "lucide-react";
 
 const LINKS = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#beyond", label: "Beyond" },
-  { href: "#contact", label: "Contact" },
+  { href: "/about", label: "About" },
+  { href: "/skills", label: "Skills" },
+  { href: "/projects", label: "Projects" },
+  { href: "/beyond", label: "Beyond" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
@@ -29,14 +30,14 @@ export default function Navbar() {
   return (
     <header id="navbar" className={classes || undefined}>
       <div className="nav-inner">
-        <a href="#hero" className="logo mono" onClick={() => setOpen(false)}>
+        <Link href="/" className="logo mono" onClick={() => setOpen(false)}>
           dsp@ai:~$
-        </a>
+        </Link>
         <nav className="nav-links" id="navLinks">
           {LINKS.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+            <Link key={l.href} href={l.href} onClick={() => setOpen(false)}>
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <a

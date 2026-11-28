@@ -3,6 +3,7 @@ interface SectionHeadingProps {
   title: React.ReactNode;
   sub?: string;
   align?: "left" | "center";
+  as?: "h1" | "h2";
 }
 
 /** Standard section header: mono kicker pill + gradient-accent title. */
@@ -11,11 +12,11 @@ export default function SectionHeading({
   title,
   sub,
   align = "left",
+  as: Tag = "h2",
 }: SectionHeadingProps) {
   return (
     <div className={`sec-head reveal ${align === "center" ? "center" : ""}`}>
-      <span className="kicker mono">{kicker}</span>
-      <h2>{title}</h2>
+      <Tag>{title}</Tag>
       {sub ? <p className="sec-sub">{sub}</p> : null}
     </div>
   );

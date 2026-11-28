@@ -2,11 +2,16 @@ import { PROJECTS } from "./data";
 import SectionHeading from "@/components/ui-kit/SectionHeading";
 import SpotlightCard from "@/components/ui-kit/SpotlightCard";
 
-export default function Projects() {
+export default function Projects({
+  headingAs = "h2",
+}: {
+  headingAs?: "h1" | "h2";
+}) {
   return (
     <section id="projects">
       <div className="pf-container">
         <SectionHeading
+          as={headingAs}
           kicker="03 · Projects"
           title={
             <>

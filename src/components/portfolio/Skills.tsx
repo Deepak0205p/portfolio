@@ -10,18 +10,23 @@ const SPOT_COLORS = [
   "rgba(139, 92, 246, 0.14)",
 ];
 
-export default function Skills() {
+export default function Skills({
+  headingAs = "h2",
+}: {
+  headingAs?: "h1" | "h2";
+}) {
   return (
     <section id="skills">
       <div className="pf-container">
         <SectionHeading
+          as={headingAs}
           kicker="02 · Skills"
           title={
             <>
               The <span className="grad">stack</span> behind the systems.
             </>
           }
-          sub="A full-spectrum toolkit — from pixel-accurate frontends to air-gapped AI runtimes."
+          sub="A full-spectrum toolkit, from pixel-accurate frontends to air-gapped AI runtimes."
         />
         <div className="skills-grid">
           {SKILLS.map((cat, i) => (

@@ -1251,8 +1251,13 @@ img {
   }
 
   /* Navbar */
-  .fg-section-nav,
   .fg-hero-scroll {
+    display: none !important;
+  }
+  .fg-section-nav {
+    justify-content: center;
+  }
+  .fg-section-nav-link:not(.is-active) {
     display: none !important;
   }
   .fg-nav-links {
@@ -2788,8 +2793,13 @@ img {
   .fg-hero-diag {
     display: none;
   }
-  .fg-section-nav,
   .fg-hero-scroll {
+    display: none !important;
+  }
+  .fg-section-nav {
+    justify-content: center;
+  }
+  .fg-section-nav-link:not(.is-active) {
     display: none !important;
   }
   .fg-nav-links {

@@ -39,7 +39,7 @@ export default function Beyond() {
     <section id="beyond">
       <div className="pf-container">
         <SectionHeading
-          kicker="04 \u00b7 Beyond Code"
+          kicker="04 · Beyond Code"
           title={
             <>
               Honors &amp; <span className="grad">communities.</span>

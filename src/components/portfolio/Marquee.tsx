@@ -1,7 +1,7 @@
 import { MARQUEE_ITEMS } from "./data";
 
 export default function Marquee() {
-  const strip = MARQUEE_ITEMS.join("  \u00B7  ") + "  \u00B7  ";
+  const strip = MARQUEE_ITEMS.join("  ·  ") + "  ·  ";
   return (
     <div className="marquee" aria-hidden="true">
       <div className="marquee-track mono">

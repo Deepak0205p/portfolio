@@ -7,7 +7,7 @@ export default function Contact() {
     <section id="contact">
       <div className="pf-container contact-inner">
         <SectionHeading
-          kicker="05 \u00b7 Contact"
+          kicker="05 · Contact"
           title={
             <>
               Let&rsquo;s build something <span className="grad">sovereign.</span>

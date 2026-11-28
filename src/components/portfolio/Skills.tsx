@@ -15,7 +15,7 @@ export default function Skills() {
     <section id="skills">
       <div className="pf-container">
         <SectionHeading
-          kicker="02 \u00b7 Skills"
+          kicker="02 · Skills"
           title={
             <>
               The <span className="grad">stack</span> behind the systems.

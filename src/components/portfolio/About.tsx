@@ -6,7 +6,7 @@ export default function About() {
     <section id="about">
       <div className="pf-container">
         <SectionHeading
-          kicker="01 \u00b7 About"
+          kicker="01 · About"
           title={
             <>
               Intelligence that runs on <span className="grad">your own terms.</span>
@@ -58,7 +58,7 @@ export default function About() {
               <span className="t-out">{"> edge & quantized ai optimization\n"}</span>
               <span className="t-out">{"> advanced system architecture\n\n"}</span>
               <span className="t-cmd">{"$ open_to\n"}</span>
-              <span className="t-out">{"> open-source dev tooling \u00b7 ai automation\n"}</span>
+              <span className="t-out">{"> open-source dev tooling · ai automation\n"}</span>
               <span className="t-out">{"> full-stack web apps"}</span>
             </pre>
           </SpotlightCard>

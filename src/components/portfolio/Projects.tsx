@@ -7,7 +7,7 @@ export default function Projects() {
     <section id="projects">
       <div className="pf-container">
         <SectionHeading
-          kicker="03 \u00b7 Projects"
+          kicker="03 · Projects"
           title={
             <>
               Systems I&rsquo;ve <span className="grad">shipped.</span>

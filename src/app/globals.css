@@ -2982,3 +2982,40 @@ img {
     font-size: 16px;
   }
 }
+
+@media (max-width: 767px) {
+  :root {
+    --font-head: var(--font-body);
+  }
+  *,
+  *::before,
+  *::after,
+  h1, h2, h3, h4, h5, h6,
+  .fg-logo,
+  .fg-section-nav-link,
+  .fg-boxed-title {
+    font-family: var(--font-body), "Poppins", sans-serif !important;
+  }
+  .fg-section {
+    padding: 12px 0 16px !important;
+  }
+  .fg-title-row {
+    margin-bottom: 10px !important;
+  }
+  .fg-hero {
+    padding-bottom: 10px !important;
+  }
+  .fg-hero-grid {
+    padding: 10px 0 0 !important;
+    gap: 6px !important;
+  }
+  .fg-marquee-wrap {
+    padding: 8px 0 !important;
+    margin: 8px 0 !important;
+  }
+  .fg-card,
+  .fg-proj-card,
+  .fg-contact-panel {
+    padding: 14px !important;
+  }
+}

@@ -15,7 +15,7 @@ const poppins = Poppins({
 });
 
 export const metadata: Metadata = {
-  title: "Deepak Singh Patel | Full-Stack Developer & AI Systems Engineer",
+  title: "DSP - Portfolio",
   description:
     "Portfolio of Deepak Singh Patel, Founder of amberflow.space. Full-stack web platforms, self-healing AI systems, and hardware prototypes.",
 };

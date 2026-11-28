@@ -16,6 +16,8 @@ import {
   Instagram,
   Phone,
   MapPin,
+  User,
+  FolderGit2,
 } from "lucide-react";
 import AnimatedBoxTitle from "./AnimatedBoxTitle";
 import WordReveal from "./WordReveal";
@@ -88,6 +90,45 @@ export function TopBar({ dark = true }: { dark?: boolean }) {
             className="fg-nav-cta"
           >
             Contact Me
+          </Link>
+        </nav>
+
+        <nav className="fg-mobile-icons" aria-label="Mobile icon navigation">
+          <Link
+            href="/#about"
+            onClick={(e) => scrollToSection(e, "about")}
+            className="fg-mobile-icon-link"
+            aria-label="About me"
+            title="About me"
+          >
+            <User size={16} aria-hidden="true" />
+          </Link>
+          <Link
+            href="/#skills"
+            onClick={(e) => scrollToSection(e, "skills")}
+            className="fg-mobile-icon-link"
+            aria-label="Skills"
+            title="Skills"
+          >
+            <Code2 size={16} aria-hidden="true" />
+          </Link>
+          <Link
+            href="/#portfolio"
+            onClick={(e) => scrollToSection(e, "portfolio")}
+            className="fg-mobile-icon-link"
+            aria-label="Projects"
+            title="Projects"
+          >
+            <FolderGit2 size={16} aria-hidden="true" />
+          </Link>
+          <Link
+            href="/#contact"
+            onClick={(e) => scrollToSection(e, "contact")}
+            className="fg-mobile-icon-link"
+            aria-label="Contact Me"
+            title="Contact Me"
+          >
+            <Mail size={16} aria-hidden="true" />
           </Link>
         </nav>
 

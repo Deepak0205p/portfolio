@@ -31,6 +31,13 @@ export default function RootLayout({
       data-scroll-behavior="smooth"
       className={`${syne.variable} ${poppins.variable}`}
     >
+      <head>
+        {/* Mobile: prevent zoom, enforce layout width */}
+        <meta
+          name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+        />
+      </head>
       <body className="antialiased">{children}</body>
     </html>
   );

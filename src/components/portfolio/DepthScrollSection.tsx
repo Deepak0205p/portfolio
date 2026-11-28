@@ -12,6 +12,8 @@ interface DepthScrollSectionProps {
 
 /**
  * Brisk, smooth slide-in section transition when entering the viewport.
+ * On mobile (≤ 767 px) the 3-D depth animation is disabled so sections
+ * stack flat and don't clip or overflow on small screens.
  */
 export default function DepthScrollSection({
   children,
@@ -23,6 +25,10 @@ export default function DepthScrollSection({
   const reduceMotion = useReducedMotion();
   const isInView = useInView(containerRef, { once: false, amount: 0.04 });
 
+  // Detect mobile on first render (safe — component is "use client")
+  const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
+  const disableAnimation = reduceMotion || isMobile;
+
   return (
     <div
       ref={containerRef}
@@ -32,9 +38,9 @@ export default function DepthScrollSection({
     >
       <motion.div
         className={isLast ? "fg-depth-card fg-depth-card-last" : "fg-depth-card"}
-        initial={reduceMotion ? false : { opacity: 0, y: 44 }}
+        initial={disableAnimation ? false : { opacity: 0, y: 44 }}
         animate={
-          reduceMotion
+          disableAnimation
             ? undefined
             : isInView
               ? { opacity: 1, y: 0 }

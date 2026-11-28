@@ -1,6 +1,6 @@
+import AuroraBackground from "@/components/ui-kit/AuroraBackground";
 import Preloader from "@/components/portfolio/Preloader";
 import Cursor from "@/components/portfolio/Cursor";
-import Scene3D from "@/components/portfolio/Scene3D";
 import Navbar from "@/components/portfolio/Navbar";
 import Hero from "@/components/portfolio/Hero";
 import Marquee from "@/components/portfolio/Marquee";
@@ -15,10 +15,9 @@ import ScrollReveal from "@/components/portfolio/ScrollReveal";
 export default function Home() {
   return (
     <div className="page-shell">
+      <AuroraBackground />
       <Preloader />
       <Cursor />
-      <Scene3D />
-      <div className="bg-vignette" aria-hidden="true" />
       <Navbar />
       <main>
         <Hero />

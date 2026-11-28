@@ -1,10 +1,10 @@
-import { FigmaAboutSection } from "@/components/portfolio/FigmaSections";
+import { AboutSection } from "@/components/portfolio/PortfolioSections";
 
 export default function AboutPage() {
   return (
     <div>
       <main>
-        <FigmaAboutSection asH1 />
+        <AboutSection asH1 />
       </main>
     </div>
   );

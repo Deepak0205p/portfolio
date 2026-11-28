@@ -1,10 +1,10 @@
-import { FigmaProjectsSection } from "@/components/portfolio/FigmaSections";
+import { ProjectsSection } from "@/components/portfolio/PortfolioSections";
 
 export default function ProjectsPage() {
   return (
     <div>
       <main>
-        <FigmaProjectsSection asH1 />
+        <ProjectsSection asH1 />
       </main>
     </div>
   );

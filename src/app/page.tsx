@@ -1,5 +1,5 @@
-import FigmaPortfolio from "@/components/portfolio/FigmaPortfolio";
+import PortfolioView from "@/components/portfolio/PortfolioView";
 
 export default function Home() {
-  return <FigmaPortfolio />;
+  return <PortfolioView />;
 }

@@ -2,16 +2,16 @@
 
 import { useEffect } from "react";
 import DepthScrollSection from "./DepthScrollSection";
-import FigmaHero from "./FigmaHero";
+import PortfolioHero from "./PortfolioHero";
 import {
-  FigmaAboutSection,
-  FigmaContactSection,
-  FigmaProjectsSection,
-  FigmaSkillsSection,
-  FigmaTopBar,
-} from "./FigmaSections";
+  AboutSection,
+  ContactSection,
+  ProjectsSection,
+  SkillsSection,
+  TopBar,
+} from "./PortfolioSections";
 
-export default function FigmaPortfolio() {
+export default function PortfolioView() {
   useEffect(() => {
     const targets = Array.from(
       document.querySelectorAll<HTMLElement>("[data-scroll-route]")
@@ -77,33 +77,33 @@ export default function FigmaPortfolio() {
 
   return (
     <div className="fg-deck" id="home">
-      <FigmaTopBar />
+      <TopBar />
 
       <div data-scroll-route="/">
-        <FigmaHero />
+        <PortfolioHero />
       </div>
 
       <div data-scroll-route="/about">
         <DepthScrollSection zIndex={2}>
-          <FigmaAboutSection />
+          <AboutSection />
         </DepthScrollSection>
       </div>
 
       <div data-scroll-route="/skills">
         <DepthScrollSection zIndex={3}>
-          <FigmaSkillsSection />
+          <SkillsSection />
         </DepthScrollSection>
       </div>
 
       <div data-scroll-route="/projects">
         <DepthScrollSection zIndex={4}>
-          <FigmaProjectsSection />
+          <ProjectsSection />
         </DepthScrollSection>
       </div>
 
       <div data-scroll-route="/contact">
         <DepthScrollSection zIndex={5} isLast>
-          <FigmaContactSection />
+          <ContactSection />
         </DepthScrollSection>
       </div>
     </div>

@@ -3,13 +3,13 @@
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Mail, Github, Globe, ArrowDown, Linkedin, Instagram } from "lucide-react";
-import { AGENCY, EMAIL, GITHUB } from "./FigmaSections";
+import { AGENCY, EMAIL, GITHUB } from "./PortfolioSections";
 
 const LINKEDIN = "https://www.linkedin.com/in/deepak-singh-patel-843451410";
 const INSTAGRAM = "https://www.instagram.com/deepak.devzzz";
 const X_PROFILE = "https://x.com/deepak_s_patel";
 
-export default function FigmaHero() {
+export default function PortfolioHero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 

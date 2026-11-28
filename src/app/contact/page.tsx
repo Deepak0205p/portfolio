@@ -1,10 +1,10 @@
-import { FigmaContactSection } from "@/components/portfolio/FigmaSections";
+import { ContactSection } from "@/components/portfolio/PortfolioSections";
 
 export default function ContactPage() {
   return (
     <div>
       <main>
-        <FigmaContactSection asH1 />
+        <ContactSection asH1 />
       </main>
     </div>
   );

@@ -1,10 +1,10 @@
-import { FigmaSkillsSection } from "@/components/portfolio/FigmaSections";
+import { SkillsSection } from "@/components/portfolio/PortfolioSections";
 
 export default function SkillsPage() {
   return (
     <div>
       <main>
-        <FigmaSkillsSection asH1 />
+        <SkillsSection asH1 />
       </main>
     </div>
   );

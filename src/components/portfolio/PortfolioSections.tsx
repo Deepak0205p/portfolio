@@ -43,7 +43,7 @@ export function scrollToSection(
   }
 }
 
-export function FigmaTopBar({ dark = true }: { dark?: boolean }) {
+export function TopBar({ dark = true }: { dark?: boolean }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
@@ -147,7 +147,7 @@ export function FigmaTopBar({ dark = true }: { dark?: boolean }) {
   );
 }
 
-export function FigmaAboutSection({ asH1 = false }: { asH1?: boolean }) {
+export function AboutSection({ asH1 = false }: { asH1?: boolean }) {
   return (
     <section className="fg-section fg-center" id="about">
       <div className="fg-container">
@@ -400,7 +400,7 @@ const SKILL_ICONS: Record<string, string> = {
   "Raspberry Pi": "https://cdn.simpleicons.org/raspberrypi/A22846",
 };
 
-export function FigmaSkillsSection({ asH1 = false }: { asH1?: boolean }) {
+export function SkillsSection({ asH1 = false }: { asH1?: boolean }) {
   return (
     <section className="fg-section fg-center" id="skills">
       <div className="fg-container">
@@ -509,7 +509,7 @@ function shortProjectLabel(title: string) {
   return title;
 }
 
-export function FigmaProjectsSection({ asH1 = false }: { asH1?: boolean }) {
+export function ProjectsSection({ asH1 = false }: { asH1?: boolean }) {
   const reduceMotion = useReducedMotion();
 
   const handleCardMove = (e: React.MouseEvent<HTMLElement>) => {
@@ -600,7 +600,7 @@ export function FigmaProjectsSection({ asH1 = false }: { asH1?: boolean }) {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function FigmaContactSection({ asH1 = false }: { asH1?: boolean }) {
+export function ContactSection({ asH1 = false }: { asH1?: boolean }) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -635,21 +635,27 @@ export function FigmaContactSection({ asH1 = false }: { asH1?: boolean }) {
 
     setStatus("submitting");
     try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          phone: phone.trim(),
-          message: message.trim(),
-        }),
-      });
-      const data = (await res.json()) as { ok?: boolean; error?: string };
-      if (!res.ok) {
-        setStatus("error");
-        setServerError(data.error || "Failed to send message.");
-        return;
+      const sheetsWebhook = process.env.NEXT_PUBLIC_GOOGLE_SHEETS_WEBHOOK_URL;
+      if (sheetsWebhook) {
+        await fetch(sheetsWebhook, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            timestamp: new Date().toISOString(),
+            name: name.trim(),
+            email: email.trim(),
+            phone: phone.trim(),
+            message: message.trim(),
+            notifyEmail: EMAIL,
+          }),
+        });
+      } else {
+        const subject = encodeURIComponent(`New Portfolio Inquiry from ${name.trim()}`);
+        const body = encodeURIComponent(
+          `Name: ${name.trim()}\nEmail: ${email.trim()}\nPhone: ${phone.trim()}\n\nMessage:\n${message.trim()}`
+        );
+        window.location.href = `mailto:${EMAIL}?subject=${subject}&body=${body}`;
       }
 
       // Reset all fields immediately after successful submission

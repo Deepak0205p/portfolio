@@ -141,8 +141,8 @@ export default function PortfolioHero() {
               }}
             >
               <strong>Founder of Amber Flow</strong>, where I design and ship
-              live web platforms like <strong>nyaybook.com</strong> and{" "}
-              <strong>mptabhopal.com</strong>, self-healing API systems, and
+              live web platforms like <strong>NyayBook</strong> and{" "}
+              <strong>MPTA Bhopal</strong>, self-healing API systems, and
               private AI workbenches that run completely offline on local hardware.
             </p>
             {!mobile && socialLinks}
